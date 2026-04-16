@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mr.Chef – Restaurante Pizzeria</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5efe6;
+    --warm-white: #fdf8f2;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --rust: #8b3a2a;
+    --rust-dark: #5c2418;
+    --brown: #3d2b1f;
+    --brown-light: #6b4c3b;
+    --text-dark: #2a1a10;
+    --text-mid: #5a3e2e;
+    --olive: #6b7c4a;
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+font-family: ‘Cormorant Garamond’, serif;
+background: var(–warm-white);
+color: var(–text-dark);
+overflow-x: hidden;
+}
+
+/* ─── NOISE TEXTURE OVERLAY ─── */
+body::before {
+content: ‘’;
+position: fixed; inset: 0;
+background-image: url(“data:image/svg+xml,%3Csvg viewBox=‘0 0 200 200’ xmlns=‘http://www.w3.org/2000/svg’%3E%3Cfilter id=‘n’%3E%3CfeTurbulence type=‘fractalNoise’ baseFrequency=‘0.9’ numOctaves=‘4’ stitchTiles=‘stitch’/%3E%3C/filter%3E%3Crect width=‘100%25’ height=‘100%25’ filter=‘url(%23n)’ opacity=‘0.03’/%3E%3C/svg%3E”);
+pointer-events: none; z-index: 0; opacity: 0.4;
+}
+
+/* ─── NAV ─── */
+nav {
+position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+display: flex; align-items: center; justify-content: space-between;
+padding: 1.2rem 4rem;
+background: rgba(253, 248, 242, 0.92);
+backdrop-filter: blur(12px);
+border-bottom: 1px solid rgba(201,168,76,0.25);
+transition: all 0.3s;
+}
+
+.nav-logo {
+font-family: ‘Playfair Display’, serif;
+font-size: 1.5rem;
+font-style: italic;
+color: var(–rust);
+letter-spacing: 0.02em;
+}
+.nav-logo span { color: var(–gold); }
+
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+font-family: ‘Josefin Sans’, sans-serif;
+font-size: 0.72rem;
+letter-spacing: 0.18em;
+text-transform: uppercase;
+color: var(–text-mid);
+text-decoration: none;
+transition: color 0.3s;
+}
+.nav-links a:hover { color: var(–rust); }
+
+.nav-tel {
+font-family: ‘Josefin Sans’, sans-serif;
+font-size: 0.72rem;
+letter-spacing: 0.1em;
+color: var(–gold);
+}
+
+/* ─── HERO ─── */
+.hero {
+min-height: 100vh;
+display: flex; align-items: center; justify-content: center;
+position: relative;
+background:
+radial-gradient(ellipse at 20% 50%, rgba(139,58,42,0.12) 0%, transparent 60%),
+radial-gradient(ellipse at 80% 20%, rgba(201,168,76,0.1) 0%, transparent 50%),
+linear-gradient(160deg, #f5ede0 0%, #fdf8f2 50%, #f0e8d8 100%);
+overflow: hidden;
+padding-top: 5rem;
+}
+
+.hero-deco-circle {
+position: absolute;
+border-radius: 50%;
+border: 1px solid rgba(201,168,76,0.2);
+}
+.hero-deco-circle:nth-child(1) { width: 700px; height: 700px; top: -200px; right: -200px; }
+.hero-deco-circle:nth-child(2) { width: 500px; height: 500px; top: -100px; right: -100px; border-color: rgba(139,58,42,0.1); }
+.hero-deco-circle:nth-child(3) { width: 300px; height: 300px; bottom: 10%; left: -100px; border-color: rgba(201,168,76,0.15); }
+
+.hero-content {
+text-align: center;
+z-index: 2;
+animation: heroFade 1.2s ease forwards;
+}
+
+@keyframes heroFade {
+from { opacity: 0; transform: translateY(30px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-badge {
+display: inline-block;
+font-family: ‘Josefin Sans’, sans-serif;
+font-size: 0.65rem;
+letter-spacing: 0.3em;
+text-transform: uppercase;
+color: var(–gold);
+border: 1px solid var(–gold);
+padding: 0.4rem 1.2rem;
+margin-bottom: 2rem;
+animation: heroFade 1s 0.2s both;
+}
+
+.hero h1 {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(4rem, 10vw, 8rem);
+font-weight: 400;
+font-style: italic;
+color: var(–rust);
+line-height: 0.9;
+margin-bottom: 0.3rem;
+animation: heroFade 1s 0.4s both;
+}
+
+.hero h1 .script { color: var(–brown); font-size: 0.55em; display: block; }
+
+.hero-sub {
+font-family: ‘Josefin Sans’, sans-serif;
+font-size: 0.75rem;
+letter-spacing: 0.4em;
+text-transform: uppercase;
+color: var(–text-mid);
+margin-bottom: 1.5rem;
+animation: heroFade 1s 0.6s both;
+}
+
+.hero-tagline {
+font-size: 1.3rem;
+font-style: italic;
+color: var(–brown-light);
+margin-bottom: 3rem;
+animation: heroFade 1s 0.8s both;
+}
+
+.hero-divider {
+display: flex; align-items: center; justify-content: center; gap: 1rem;
+margin-bottom: 3rem;
+animation: heroFade 1s 0.9s both;
+}
+.hero-divider::before, .hero-divider::after {
+content: ‘’; flex: 1; max-width: 120px; height: 1px; background: var(–gold);
+}
+.hero-divider span { color: var(–gold); font-size: 1.2rem; }
+
+.hero-btns {
+display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;
+animation: heroFade 1s 1s both;
+}
+
+.btn-primary {
+font-family: ‘Josefin Sans’, sans-serif;
+font-size: 0.72rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+padding: 1rem 2.5rem;
+background: var(–rust);
+color: var(–cream);
+border: none; cursor: pointer; text-decoration: none;
+display: inline-block;
+transition: all 0.3s;
+position: relative; overflow: hidden;
+}
+.btn-primary::before {
+content: ‘’;
+position: absolute; inset: 0;
+background: var(–rust-dark);
+transform: scaleX(0); transform-origin: left;
+transition: transform 0.3s;
+}
+.btn-primary:hover::before { transform: scaleX(1); }
+.btn-primary span { position: relative; z-index: 1; }
+
+.btn-outline {
+font-family: ‘Josefin Sans’, sans-serif;
+font-size: 0.72rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+padding: 1rem 2.5rem;
+background: transparent;
+color: var(–rust);
+border: 1px solid var(–rust);
+cursor: pointer; text-decoration: none;
+display: inline-block;
+transition: all 0.3s;
+}
+.btn-outline:hover { background: var(–rust); color: var(–cream); }
+
+.hero-scroll {
+position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+animation: heroFade 1s 1.2s both;
+}
+.hero-scroll span {
+font-family: ‘Josefin Sans’, sans-serif;
+font-size: 0.6rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–text-mid);
+}
+.scroll-line {
+width: 1px; height: 50px; background: linear-gradient(to bottom, var(–gold), transparent);
+animation: scrollPulse 2s infinite;
+}
+@keyframes scrollPulse {
+0%, 100% { opacity: 0.4; transform: scaleY(1); }
+50% { opacity: 1; transform: scaleY(1.2); }
+}
+
+/* ─── SECTION BASE ─── */
+section { position: relative; z-index: 1; }
+
+.section-header {
+text-align: center;
+margin-bottom: 4rem;
+}
+.section-label {
+font-family: ‘Josefin Sans’, sans-serif;
+font-size: 0.65rem;
+letter-spacing: 0.35em;
+text-transform: uppercase;
+color: var(–gold);
+display: block;
+margin-bottom: 0.8rem;
+}
+.section-title {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(2.5rem, 5vw, 3.8rem);
+font-style: italic;
+color: var(–rust);
+line-height: 1.1;
+}
+.section-divider {
+display: flex; align-items: center; justify-content: center; gap: 1rem;
+margin-top: 1.2rem;
+}
+.section-divider::before, .section-divider::after {
+content: ‘’; width: 60px; height: 1px; background: var(–gold);
+}
+.section-divider span { color: var(–gold); font-size: 1rem; }
+
+/* ─── ABOUT ─── */
+.about {
+padding: 7rem 2rem;
+background: linear-gradient(135deg, #3d2b1f 0%, #5c2418 50%, #3d2b1f 100%);
+color: var(–cream);
+}
+
+.about-inner {
+max-width: 900px; margin: 0 auto;
+display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+}
+
+.about-text .section-title { color: var(–gold-light); }
+.about-text .section-label { color: rgba(201,168,76,0.7); }
+.about-text .section-divider::before,
+.about-text .section-divider::after { background: rgba(201,168,76,0.4); }
+.about-text .section-divider span { color: rgba(201,168,76,0.6); }
+
+.about-p {
+font-size: 1.15rem;
+line-height: 1.85;
+color: rgba(245,239,230,0.85);
+margin-top: 1.5rem;
+font-weight: 300;
+}
+
+.about-features {
+display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+margin-top: 2.5rem;
+}
+.about-feat {
+display: flex; align-items: flex-start; gap: 0.7rem;
+}
+.about-feat-icon {
+font-size: 1.4rem; color: var(–gold); line-height: 1;
+}
+.about-feat-text {
+font-family: ‘Josefin Sans’, sans-serif;
+font-size: 0.72rem;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+color: var(–cream);
+opacity: 0.8;
+}
+
+.about-visual {
+position: relative;
+}
+.about-card {
+background: rgba(255,255,255,0.05);
+border: 1px solid rgba(201,168,76,0.2);
+padding: 2.5rem;
+text-align: center;
+}
+.about-card-logo {
+font-family: ‘Playfair Display’, serif;
+font-size: 3rem;
+font-style: italic;
+color: var(–gold);
+margin-bottom: 0.5rem;
+}
+.about-card-sub {
+font-family: ‘Josefin Sans’, sans-serif;
+font-size: 0.65rem;
+letter-spacing: 0.3em;
+text-transform: uppercase;
+color: rgba(245,239,230,0.6);
+margin-bottom: 2rem;
+}
+.about-stats {
+display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+border-top: 1px solid rgba(201,168,76,0.2);
+padding-top: 2rem;
+}
+.stat-num {
+font-family: ‘Playfair Display’, serif;
+font-size: 2rem;
+color: var(–gold);
+display: block;
+}
+.stat-label {
+font-family: ‘Josefin Sans’, sans-serif;
+font-size: 0.6rem;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: rgba(245,239,230,0.5);
+display: block;
+}
+
+/* ─── MENU ─── */
+.menu-section {
+padding: 7rem 2rem;
+background: var(–warm-white);
+}
+
+.menu-tabs {
+display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem;
+margin-bottom: 4rem;
+}
+.menu-tab {
+font-family: ‘Josefin Sans’, sans-serif;
+font-size: 0.68rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+padding: 0.6rem 1.4rem;
+background: transparent;
+color: var(–text-mid);
+border: 1px solid rgba(61,43,31,0.2);
+cursor: pointer;
+transition: all 0.3s;
+}
+.menu-tab.active, .menu-tab:hover {
+background: var(–rust);
+color: var(–cream);
+border-color: var(–rust);
+}
+
+.menu-panel { display: none; }
+.menu-panel.active { display: block; }
+
+.menu-grid {
+max-width: 1100px; margin: 0 auto;
+display: grid; grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+gap: 0.5rem;
+}
+
+.menu-item {
+display: flex; justify-content: space-between; align-items: baseline;
+padding: 0.9rem 1.2rem;
+border-bottom: 1px dashed rgba(61,43,31,0.12);
+transition: background 0.2s;
+gap: 1rem;
+}
+.menu-item:hover { background: rgba(201,168,76,0.06); }
+
+.menu-item-left { flex: 1; }
+.menu-item-name {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.05rem;
+font-weight: 500;
+color: var(–brown);
+}
+.menu-item-desc {
+font-size: 0.85rem;
+font-style: italic;
+color: var(–text-mid);
+opacity: 0.75;
+margin-top: 0.15rem;
+line-height: 1.4;
+}
+.menu-item-price {
+font-family: ‘Josefin Sans’, sans-serif;
+font-size: 0.85rem;
+color: var(–rust);
+font-weight: 600;
+white-space: nowrap;
+}
+
+.menu-category-title {
+font-family: ‘Playfair Display’, serif;
+font-size: 1.6rem;
+font-style: italic;
+color: var(–rust);
+margin: 2.5rem 0 1rem;
+padding-left: 1.2rem;
+border-left: 3px solid var(–gold);
+grid-column: 1 / -1;
+}
+
+/* ─── GALLERY ─── */
+.gallery-section {
+padding: 7rem 2rem;
+background: linear-gradient(180deg, #f5ede0 0%, var(–warm-white) 100%);
+}
+
+.gallery-grid {
+max-width: 1200px; margin: 0 auto;
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+grid-template-rows: auto;
+gap: 1rem;
+}
+
+.gallery-item {
+position: relative;
+overflow: hidden;
+background: var(–brown-light);
+cursor: pointer;
+}
+.gallery-item:first-child { grid-column: span 2; grid-row: span 1; }
+
+.gallery-placeholder {
+width: 100%;
+aspect-ratio: 4/3;
+background: linear-gradient(135deg, #c4956a, #8b5e3c, #6b4c3b);
+display: flex; align-items: center; justify-content: center;
+flex-direction: column; gap: 0.5rem;
+transition: transform 0.5s;
+font-size: 3rem;
+}
+.gallery-item:first-child .gallery-placeholder { aspect-ratio: 16/7; }
+.gallery-item:hover .gallery-placeholder { transform: scale(1.05); }
+
+.gallery-overlay {
+position: absolute; inset: 0;
+background: linear-gradient(to top, rgba(30,10,5,0.7) 0%, transparent 60%);
+opacity: 0; transition: opacity 0.3s;
+display: flex; align-items: flex-end; padding: 1.5rem;
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-overlay span {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.1rem;
+font-style: italic;
+color: var(–cream);
+}
+
+.gallery-caption {
+position: absolute; bottom: 0; left: 0; right: 0;
+padding: 0.8rem 1rem;
+font-family: ‘Josefin Sans’, sans-serif;
+font-size: 0.6rem;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: var(–cream);
+background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
+}
+
+/* ─── RESERVATION ─── */
+.reservation-section {
+padding: 7rem 2rem;
+background: url(“data:image/svg+xml,%3Csvg width=‘60’ height=‘60’ viewBox=‘0 0 60 60’ xmlns=‘http://www.w3.org/2000/svg’%3E%3Cg fill=‘none’ fill-rule=‘evenodd’%3E%3Cg fill=’%23c9a84c’ fill-opacity=‘0.04’%3E%3Cpath d=‘M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z’/%3E%3C/g%3E%3C/g%3E%3C/svg%3E”),
+linear-gradient(160deg, #3d2b1f 0%, #5c2418 100%);
+color: var(–cream);
+}
+
+.reservation-inner {
+max-width: 700px; margin: 0 auto;
+}
+.reservation-inner .section-title { color: var(–gold-light); }
+.reservation-inner .section-label { color: rgba(201,168,76,0.7); }
+.reservation-inner .section-divider::before,
+.reservation-inner .section-divider::after { background: rgba(201,168,76,0.3); }
+.reservation-inner .section-divider span { color: rgba(201,168,76,0.5); }
+.reservation-inner .section-header { margin-bottom: 3rem; }
+
+.form-grid {
+display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem;
+}
+.form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+.form-group.full { grid-column: 1 / -1; }
+.form-label {
+font-family: ‘Josefin Sans’, sans-serif;
+font-size: 0.62rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: rgba(245,239,230,0.6);
+}
+.form-input, .form-select, .form-textarea {
+background: rgba(255,255,255,0.07);
+border: 1px solid rgba(201,168,76,0.25);
+padding: 0.85rem 1rem;
+color: var(–cream);
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1rem;
+outline: none;
+transition: border-color 0.3s;
+width: 100%;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+border-color: var(–gold);
+background: rgba(255,255,255,0.1);
+}
+.form-select option { background: var(–brown); }
+.form-textarea { resize: vertical; min-height: 100px; }
+
+.form-submit {
+margin-top: 2rem; text-align: center;
+}
+
+/* ─── CONTACT ─── */
+.contact-section {
+padding: 5rem 2rem;
+background: var(–cream);
+border-top: 1px solid rgba(201,168,76,0.2);
+}
+.contact-inner {
+max-width: 900px; margin: 0 auto;
+display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem;
+text-align: center;
+}
+.contact-item-icon {
+font-size: 2rem; color: var(–gold); margin-bottom: 0.8rem;
+}
+.contact-item-title {
+font-family: ‘Josefin Sans’, sans-serif;
+font-size: 0.65rem;
+letter-spacing: 0.3em;
+text-transform: uppercase;
+color: var(–text-mid);
+margin-bottom: 0.5rem;
+}
+.contact-item-val {
+font-size: 1.1rem;
+color: var(–brown);
+}
+.contact-item-val a { color: var(–rust); text-decoration: none; }
+.contact-item-val a:hover { text-decoration: underline; }
+
+/* ─── FOOTER ─── */
+footer {
+background: var(–brown);
+color: rgba(245,239,230,0.5);
+text-align: center;
+padding: 2rem;
+font-family: ‘Josefin Sans’, sans-serif;
+font-size: 0.65rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+}
+footer span { color: var(–gold); }
+
+/* ─── SCROLL REVEAL ─── */
+.reveal {
+opacity: 0;
+transform: translateY(30px);
+transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ─── MOBILE ─── */
+@media (max-width: 768px) {
+nav { padding: 1rem 1.5rem; }
+.nav-links { display: none; }
+.about-inner { grid-template-columns: 1fr; gap: 3rem; }
+.menu-grid { grid-template-columns: 1fr; }
+.gallery-grid { grid-template-columns: 1fr 1fr; }
+.gallery-item:first-child { grid-column: 1 / -1; }
+.form-grid { grid-template-columns: 1fr; }
+.contact-inner { grid-template-columns: 1fr; gap: 2rem; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- NAV -->
+
+<nav>
+  <div class="nav-logo">Mr.<span>Chef</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">Nosotros</a></li>
+    <li><a href="#menu">Menú</a></li>
+    <li><a href="#gallery">Galería</a></li>
+    <li><a href="#reservas">Reservas</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <div class="nav-tel">☎ 966 194 852</div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+  <div class="hero-deco-circle"></div>
+  <div class="hero-deco-circle"></div>
+  <div class="hero-deco-circle"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Bar · Tapas · Pizzas · Pastas · Carnes · Pescados</div>
+    <h1>
+      <span class="script">Restaurante & Pizzeria</span>
+      Mr.Chef
+    </h1>
+    <p class="hero-sub">Cocina Mediterránea de Mercado</p>
+    <div class="hero-divider"><span>✦</span></div>
+    <p class="hero-tagline">Cucina Mediterranea & Italiana</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-primary"><span>Ver Menú</span></a>
+      <a href="#reservas" class="btn-outline">Reservar Mesa</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Descubrir</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-text reveal">
+      <div class="section-header" style="text-align:left;">
+        <span class="section-label">La Nostra Storia</span>
+        <h2 class="section-title">Pasión por<br>la Cocina</h2>
+        <div class="section-divider" style="justify-content:flex-start;"></div>
+      </div>
+      <p class="about-p">
+        En Mr.Chef traemos a tu mesa lo mejor de la tradición mediterránea e italiana: ingredientes frescos de mercado, recetas elaboradas con amor y un ambiente cálido donde cada visita se convierte en un recuerdo especial.
+      </p>
+      <div class="about-features">
+        <div class="about-feat"><span class="about-feat-icon">🍕</span><span class="about-feat-text">Pizzas<br>Artesanas</span></div>
+        <div class="about-feat"><span class="about-feat-icon">🍝</span><span class="about-feat-text">Pastas<br>Frescas</span></div>
+        <div class="about-feat"><span class="about-feat-icon">🐟</span><span class="about-feat-text">Pescado<br>del Día</span></div>
+        <div class="about-feat"><span class="about-feat-icon">🥗</span><span class="about-feat-text">Ingredientes<br>de Mercado</span></div>
+      </div>
+    </div>
+    <div class="about-visual reveal">
+      <div class="about-card">
+        <div class="about-card-logo">Mr.Chef</div>
+        <div class="about-card-sub">Restaurante · Pizzeria</div>
+        <div class="about-stats">
+          <div><span class="stat-num">15+</span><span class="stat-label">Pizzas</span></div>
+          <div><span class="stat-num">10+</span><span class="stat-label">Pastas</span></div>
+          <div><span class="stat-num">100%</span><span class="stat-label">Fresco</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+
+<section class="menu-section" id="menu">
+  <div class="section-header reveal">
+    <span class="section-label">La Nostra Cucina</span>
+    <h2 class="section-title">Nuestra Carta</h2>
+    <div class="section-divider"><span>✦</span></div>
+  </div>
+
+  <div class="menu-tabs reveal">
+    <button class="menu-tab active" onclick="showTab('entrantes')">Entrantes</button>
+    <button class="menu-tab" onclick="showTab('ensaladas')">Ensaladas</button>
+    <button class="menu-tab" onclick="showTab('carne')">Carne</button>
+    <button class="menu-tab" onclick="showTab('pescado')">Pescado</button>
+    <button class="menu-tab" onclick="showTab('pasta')">Pasta</button>
+    <button class="menu-tab" onclick="showTab('pizza')">Pizza</button>
+    <button class="menu-tab" onclick="showTab('postres')">Postres</button>
+  </div>
+
+  <!-- ENTRANTES -->
+
+  <div class="menu-panel active" id="tab-entrantes">
+    <div class="menu-grid">
+      <div class="menu-category-title">Entrantes</div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Provolone</div><div class="menu-item-desc">Queso Provolone Fundido</div></div><div class="menu-item-price">€ 10,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Trofel de Salmón</div><div class="menu-item-desc">Trofel de salmón especialidad del chef</div></div><div class="menu-item-price">€ 10,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Aguacate con Gambas</div><div class="menu-item-desc">Mitad de aguacate rellena con gambas frescas, salsa rosa y un toque de lima</div></div><div class="menu-item-price">€ 10,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Gambas al Ajillo</div><div class="menu-item-desc">Gambas salteadas en aceite de oliva con ajo y guindilla</div></div><div class="menu-item-price">€ 11,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Calamares Fritos</div><div class="menu-item-desc">Tiernos calamares rebozados, servidos con alioli y limón</div></div><div class="menu-item-price">€ 10,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Patatas Bravas</div><div class="menu-item-desc">Patatas crujientes con salsa brava y alioli suave</div></div><div class="menu-item-price">€ 7,00</div></div>
+    </div>
+  </div>
+
+  <!-- ENSALADAS -->
+
+  <div class="menu-panel" id="tab-ensaladas">
+    <div class="menu-grid">
+      <div class="menu-category-title">Ensaladas</div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Ensalada Mixta</div><div class="menu-item-desc">Lechuga, tomate, cebolla, zanahoria y aceitunas, aliñada con aceite de oliva virgen extra</div></div><div class="menu-item-price">€ 7,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Ensalada César</div><div class="menu-item-desc">Lechuga romana, pollo a la parrilla, crutones, queso parmesano y salsa césar</div></div><div class="menu-item-price">€ 10,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Ensalada de Queso de Cabra</div><div class="menu-item-desc">Queso de cabra caramelizado sobre cama de hojas verdes con nueces y miel</div></div><div class="menu-item-price">€ 9,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Ensalada Bufala</div><div class="menu-item-desc">Mozzarella Bufala con tomate cherry, albahaca fresca y un toque de pesto</div></div><div class="menu-item-price">€ 10,00</div></div>
+    </div>
+  </div>
+
+  <!-- CARNE -->
+
+  <div class="menu-panel" id="tab-carne">
+    <div class="menu-grid">
+      <div class="menu-category-title">Carne</div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Entrecote 250g</div><div class="menu-item-desc">Jugoso entrecote a la parrilla con guarnición de patatas</div></div><div class="menu-item-price">€ 17,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Hamburguesa</div><div class="menu-item-desc">Carne de vacuno premium y acompañamiento</div></div><div class="menu-item-price">€ 12,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Milanesa de Pollo</div><div class="menu-item-desc">Pechuga empanada y frita, con ensalada o patatas</div></div><div class="menu-item-price">€ 14,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Pollo a la Plancha</div><div class="menu-item-desc">Pechuga de pollo marinada y cocida a la parrilla</div></div><div class="menu-item-price">€ 15,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Costillas de Cerdo</div><div class="menu-item-desc">Costillas de cerdo receta especial</div></div><div class="menu-item-price">€ 10,00</div></div>
+      <div class="menu-category-title">Pasta Especiales</div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Tagliatelle al Salmone</div><div class="menu-item-desc">Tagliatelle con salsa de nata, salmón ahumado y perejil</div></div><div class="menu-item-price">€ 13,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Tagliatelle Gamberi e Zucchine</div><div class="menu-item-desc">Tagliatelle con gambas salteadas y calabacín al dente</div></div><div class="menu-item-price">€ 13,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Spaghetti ai Frutti di Mare</div><div class="menu-item-desc">Espaguetis al estilo marinero con una selección de marisco</div></div><div class="menu-item-price">€ 15,00</div></div>
+    </div>
+  </div>
+
+  <!-- PESCADO -->
+
+  <div class="menu-panel" id="tab-pescado">
+    <div class="menu-grid">
+      <div class="menu-category-title">Pescado</div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Sepia a la Plancha</div><div class="menu-item-desc">Sepia tierna con ajo, perejil y aceite de oliva</div></div><div class="menu-item-price">€ 15,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Salmón a la Plancha</div><div class="menu-item-desc">Salmón fresco con toque de limón y guarnición</div></div><div class="menu-item-price">€ 16,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Dorada al Horno</div><div class="menu-item-desc">Dorada asada con hierbas finas y patatas panaderas</div></div><div class="menu-item-price">€ 14,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Suplemento ingrediente</div><div class="menu-item-desc"></div></div><div class="menu-item-price">€ 7,00</div></div>
+    </div>
+  </div>
+
+  <!-- PASTA -->
+
+  <div class="menu-panel" id="tab-pasta">
+    <div class="menu-grid">
+      <div class="menu-category-title">Pasta</div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Carbonara</div><div class="menu-item-desc">Espaguetis con salsa de huevo, queso pecorino, guanciale</div></div><div class="menu-item-price">€ 10,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Boloñesa</div><div class="menu-item-desc">Pasta con una deliciosa salsa de tomate y carne picada</div></div><div class="menu-item-price">€ 12,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Amatriciana</div><div class="menu-item-desc">Pasta con salsa de tomate, panceta y un toque de picante</div></div><div class="menu-item-price">€ 12,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Tomate y Albahaca</div><div class="menu-item-desc">Pasta con salsa de tomate casera y albahaca fresca</div></div><div class="menu-item-price">€ 9,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Ravioli de Crema</div><div class="menu-item-desc">Ravioli de ricotta y espinacas, con salsa de nata y queso</div></div><div class="menu-item-price">€ 10,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Ravioli de Burro e Salvia</div><div class="menu-item-desc">Ravioli con salsa de mantequilla y salvia</div></div><div class="menu-item-price">€ 10,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Gnocchi Sorrentina</div><div class="menu-item-desc">Ñoquis con salsa de tomate, mozzarella y albahaca</div></div><div class="menu-item-price">€ 10,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Gnocchi al Pesto</div><div class="menu-item-desc">Con salsa de albahaca, ajo, piñones y queso parmesano</div></div><div class="menu-item-price">€ 10,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Lasaña de Carne</div><div class="menu-item-desc">Con carne picada, bechamel y queso gratinado</div></div><div class="menu-item-price">€ 11,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Pasta del Chef</div><div class="menu-item-desc">Especialidad con ingredientes frescos y seleccionados</div></div><div class="menu-item-price">€ 15,00</div></div>
+    </div>
+  </div>
+
+  <!-- PIZZA -->
+
+  <div class="menu-panel" id="tab-pizza">
+    <div class="menu-grid">
+      <div class="menu-category-title">Pizza Clásica</div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Margherita</div><div class="menu-item-desc">Salsa de tomate, mozzarella y albahaca fresca</div></div><div class="menu-item-price">€ 9,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Napoli</div><div class="menu-item-desc">Mozzarella, tomate, anchoas y alcaparras</div></div><div class="menu-item-price">€ 12,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Jamón York</div><div class="menu-item-desc">Tomate, mozzarella y jamón cocido</div></div><div class="menu-item-price">€ 11,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Jamón y Champiñones</div><div class="menu-item-desc">Tomate, mozzarella, jamón y champiñones frescos</div></div><div class="menu-item-price">€ 11,50</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Atún y Cebolla</div><div class="menu-item-desc">Mozzarella, tomate, atún y cebolla caramelizada</div></div><div class="menu-item-price">€ 11,50</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Cuatro Quesos</div><div class="menu-item-desc">Mozzarella, gorgonzola, parmesano y queso de cabra</div></div><div class="menu-item-price">€ 13,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Cuatro Estaciones</div><div class="menu-item-desc">Tomate, mozzarella, setas, jamón, alcachofas y aceitunas</div></div><div class="menu-item-price">€ 13,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Hawaiana</div><div class="menu-item-desc">Mozzarella, tomate, jamón y piña</div></div><div class="menu-item-price">€ 11,50</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">BBQ</div><div class="menu-item-desc">Salsa barbacoa, cebolla y mozzarella</div></div><div class="menu-item-price">€ 14,00</div></div>
+      <div class="menu-category-title">Pizza Especiales</div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Sofia Loren</div><div class="menu-item-desc">Mozzarella, tomate, bufala, albahaca</div></div><div class="menu-item-price">€ 15,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Eros Ramazzotti</div><div class="menu-item-desc">Base blanca con queso brie</div></div><div class="menu-item-price">€ 14,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Pavarotti</div><div class="menu-item-desc">Base blanca, salchicha, patatas, romero</div></div><div class="menu-item-price">€ 14,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Adriano Celentano</div><div class="menu-item-desc">Base blanca, berenjenas, gorgonzola, olivas negras</div></div><div class="menu-item-price">€ 15,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Valentino Rossi</div><div class="menu-item-desc">Base blanca, mozzarella, salmón, pesto</div></div><div class="menu-item-price">€ 15,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Marc Márquez</div><div class="menu-item-desc">Tomate, bacon, alcachofas, champiñones</div></div><div class="menu-item-price">€ 14,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Mediterránea</div><div class="menu-item-desc">Base blanca, mozzarella, rucola, tomate fresco, jamón serrano</div></div><div class="menu-item-price">€ 15,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Gianni Morandi</div><div class="menu-item-desc">Mozzarella, champiñone, toque de trufa</div></div><div class="menu-item-price">€ 14,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Bufalina</div><div class="menu-item-desc">Tomate, mozzarella de bufala y albahaca fresca</div></div><div class="menu-item-price">€ 15,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Calzone</div><div class="menu-item-desc">Tomate, mozzarella, jamón York y champiñones</div></div><div class="menu-item-price">€ 15,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Calzone Abierto</div><div class="menu-item-desc">Tomate, mozzarella, jamón York y champiñones — versión especial con presentación única</div></div><div class="menu-item-price">€ 15,00</div></div>
+    </div>
+  </div>
+
+  <!-- POSTRES -->
+
+  <div class="menu-panel" id="tab-postres">
+    <div class="menu-grid">
+      <div class="menu-category-title">Postres</div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Tiramisù</div><div class="menu-item-desc">Clásico italiano con mascarpone y café</div></div><div class="menu-item-price">€ 5,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Brauni</div><div class="menu-item-desc">Brownie de chocolate con helado</div></div><div class="menu-item-price">€ 5,00</div></div>
+      <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Dolce della Casa</div><div class="menu-item-desc">Postre especial de la casa</div></div><div class="menu-item-price">€ 5,00</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+
+<section class="gallery-section" id="gallery">
+  <div class="section-header reveal">
+    <span class="section-label">La Nostra Cucina</span>
+    <h2 class="section-title">Nuestra Galería</h2>
+    <div class="section-divider"><span>✦</span></div>
+  </div>
+
+  <div class="gallery-grid reveal" style="max-width:1100px; margin:0 auto;">
+    <div class="gallery-item">
+      <div class="gallery-placeholder">🍕</div>
+      <div class="gallery-overlay"><span>Pizzas artesanas</span></div>
+      <div class="gallery-caption">Pizzas · Horno de leña</div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder" style="background:linear-gradient(135deg,#8b5e3c,#5c3d20);">🥘</div>
+      <div class="gallery-overlay"><span>Paella valenciana</span></div>
+      <div class="gallery-caption">Arroces</div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder" style="background:linear-gradient(135deg,#4a7c6b,#2d5a4a);">🐚</div>
+      <div class="gallery-overlay"><span>Mejillones frescos</span></div>
+      <div class="gallery-caption">Pescados & Mariscos</div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder" style="background:linear-gradient(135deg,#9b4a2a,#6b2a10);">🍝</div>
+      <div class="gallery-overlay"><span>Pasta fresca italiana</span></div>
+      <div class="gallery-caption">Pastas</div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder" style="background:linear-gradient(135deg,#3a6b8a,#1a4a6a);">🍹</div>
+      <div class="gallery-overlay"><span>Cócteles especiales</span></div>
+      <div class="gallery-caption">Bar & Bebidas</div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder" style="background:linear-gradient(135deg,#6b8a3a,#4a6a1a);">🥗</div>
+      <div class="gallery-overlay"><span>Ensaladas frescas</span></div>
+      <div class="gallery-caption">Ensaladas</div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+
+<section class="reservation-section" id="reservas">
+  <div class="reservation-inner">
+    <div class="section-header reveal">
+      <span class="section-label">Prenota un Tavolo</span>
+      <h2 class="section-title">Reserva tu Mesa</h2>
+      <div class="section-divider"><span>✦</span></div>
+    </div>
+    <div class="reveal">
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Nombre</label>
+          <input type="text" class="form-input" placeholder="Tu nombre completo">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Teléfono</label>
+          <input type="tel" class="form-input" placeholder="Tu número de teléfono">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Fecha</label>
+          <input type="date" class="form-input">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Hora</label>
+          <select class="form-select">
+            <option>13:00</option><option>13:30</option><option>14:00</option>
+            <option>14:30</option><option>20:00</option><option>20:30</option>
+            <option>21:00</option><option>21:30</option><option>22:00</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Personas</label>
+          <select class="form-select">
+            <option>1 persona</option><option>2 personas</option><option>3 personas</option>
+            <option>4 personas</option><option>5 personas</option><option>6+ personas</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" placeholder="tu@email.com">
+        </div>
+        <div class="form-group full">
+          <label class="form-label">Mensaje especial (opcional)</label>
+          <textarea class="form-textarea" placeholder="Alergias, celebraciones, peticiones especiales..."></textarea>
+        </div>
+      </div>
+      <div class="form-submit">
+        <button class="btn-primary" onclick="submitReservation()"><span>Confirmar Reserva</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact-section" id="contacto">
+  <div class="contact-inner reveal">
+    <div>
+      <div class="contact-item-icon">📍</div>
+      <div class="contact-item-title">Ubicación</div>
+      <div class="contact-item-val">
+        <a href="https://maps.app.goo.gl/zC11Jc2kePSAXM8i6" target="_blank">Ver en Maps</a>
+      </div>
+    </div>
+    <div>
+      <div class="contact-item-icon">📞</div>
+      <div class="contact-item-title">Teléfono</div>
+      <div class="contact-item-val">
+        <a href="tel:966194852">966 194 852</a>
+      </div>
+    </div>
+    <div>
+      <div class="contact-item-icon">🕐</div>
+      <div class="contact-item-title">Horario</div>
+      <div class="contact-item-val">
+        Lun – Dom<br>13:00 – 23:00
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <p>© 2025 <span>Mr.Chef</span> Restaurante Pizzeria · Cocina Mediterránea de Mercado</p>
+</footer>
+
+<script>
+  // Menu tabs
+  function showTab(name) {
+    document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // Reservation
+  function submitReservation() {
+    const btn = event.target;
+    btn.innerHTML = '<span>✓ Reserva Enviada</span>';
+    btn.style.background = '#6b7c4a';
+    setTimeout(() => {
+      btn.innerHTML = '<span>Confirmar Reserva</span>';
+      btn.style.background = '';
+    }, 3000);
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.boxShadow = window.scrollY > 50 ? '0 2px 20px rgba(0,0,0,0.1)' : 'none';
+  });
+</script>
+
+</body>
+</html>
